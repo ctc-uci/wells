@@ -5,8 +5,8 @@ CREATE TYPE status_enum as ENUM('Active', 'Deactivated');
 CREATE TABLE IF NOT EXISTS wells_user 
 (
     id BIGSERIAL PRIMARY KEY,
-    firebase_uid TEXT NOT NULL,
-    email TEXT NOT NULL,
+    firebase_uid TEXT NOT NULL UNIQUE,
+    email TEXT NOT NULL UNIQUE,
     role role_enum NOT NULL,
     first_name varchar(70) NOT NULL,
     last_name varchar(70) NOT NULL,
