@@ -1,3 +1,6 @@
+DROP TABLE IF EXISTS wells_checklist CASCADE;
+DROP TYPE IF EXISTS checklist_status;
+
 CREATE TYPE checklist_status AS ENUM ('Pending', 'Completed', 'Skipped');
 
 CREATE TABLE wells_checklist (
