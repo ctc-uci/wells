@@ -1,5 +1,3 @@
-DROP TABLE IF EXISTS email_outbox CASCADE;
-
 CREATE TYPE email_status AS ENUM ('Sending', 'Sent', 'Failed');
 
 
@@ -12,6 +10,6 @@ CREATE TABLE email_outbox (
   status email_status NOT NULL,
   error TEXT,
   sent_by BIGINT REFERENCES wells_user(id),
-  date_created TIMESTAMP NOT NULL
+  date_created TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 

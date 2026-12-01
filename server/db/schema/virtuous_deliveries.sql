@@ -8,6 +8,5 @@ CREATE TABLE virtuous_deliveries (
     status virtuous_delivery_status NOT NULL DEFAULT 'Pending',
     attempts INT NOT NULL DEFAULT 0,
     last_error TEXT,
-    delivered_at TIMESTAMP,
-    date_created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
+    delivered_at TIMESTAMPTZ,
+    date_created TIMESTAMPTZ NOT NULL DEFAULT now()
