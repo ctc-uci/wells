@@ -1,7 +1,7 @@
 CREATE TABLE IF NOT EXISTS well_editors (
   well_id BIGINT NOT NULL,
-  user_id TEXT NOT NULL,
-  assigned_by TEXT NOT NULL,
+  user_id BIGINT NOT NULL,
+  assigned_by BIGINT NOT NULL,
   date_created TIMESTAMPTZ NOT NULL DEFAULT now(),
 
   PRIMARY KEY(well_id, user_id),
