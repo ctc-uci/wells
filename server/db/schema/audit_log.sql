@@ -1,8 +1,12 @@
 
+DROP TABLE IF EXISTS audit_log CASCADE;
+DROP TYPE IF EXISTS enum_category;
+DROP TYPE IF EXISTS enum_action;
+
 CREATE TYPE enum_category AS ENUM('Wells', 'Checklist', 'Donors', 'Gifts', 'Comms', 'Users');
 CREATE TYPE enum_action AS ENUM('Create', 'Update', 'Delete');
 
-CREATE TABLE IF NOT EXISTS audit_log
+CREATE TABLE audit_log
 (
     id BIGSERIAL PRIMARY KEY,
     created_by BIGINT NOT NULL REFERENCES wells_user(id),
