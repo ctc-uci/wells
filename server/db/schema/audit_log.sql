@@ -13,6 +13,6 @@ CREATE TABLE IF NOT EXISTS audit_log
     before JSONB,
     after JSONB,
     description TEXT NOT NULL,
-    date_created TIMESTAMP NOT NULL
+    date_created TIMESTAMPZ NOT NULL DEFAULT now()
 
 );
