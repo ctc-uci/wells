@@ -10,3 +10,4 @@ CREATE TABLE virtuous_deliveries (
     last_error TEXT,
     delivered_at TIMESTAMPTZ,
     date_created TIMESTAMPTZ NOT NULL DEFAULT now()
+);
