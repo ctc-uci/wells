@@ -16,7 +16,7 @@ CREATE TABLE comms_log
     step comms_log_step NOT NULL,
     status comms_log_status NOT NULL ,
     description TEXT,
-    date_created TIMESTAMP NOT NULL,
+    date_created TIMESTAMPTZ NOT NULL,
 
     CONSTRAINT comms_log_donor_fk
         FOREIGN KEY (donor) REFERENCES donors (id),
