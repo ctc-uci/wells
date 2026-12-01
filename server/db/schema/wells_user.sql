@@ -6,7 +6,7 @@ DROP TYPE IF EXISTS status_enum;
 CREATE TYPE role_enum as ENUM('Viewer', 'Editor', 'Admin', 'Super Admin');
 CREATE TYPE status_enum as ENUM('Active', 'Deactivated');
 
-CREATE TABLE wells_user 
+CREATE TABLE wells_user
 (
     id BIGSERIAL PRIMARY KEY,
     firebase_uid TEXT NOT NULL UNIQUE,
