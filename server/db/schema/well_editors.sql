@@ -5,15 +5,13 @@ CREATE TABLE IF NOT EXISTS well_editors (
   date_created TIMESTAMPTZ NOT NULL DEFAULT now(),
 
   PRIMARY KEY(well_id, user_id),
-  
+
   FOREIGN KEY (well_id)
     REFERENCES wells_tracker(id),
 
   FOREIGN KEY (user_id)
     REFERENCES wells_user(id),
-  
+
   FOREIGN KEY (assigned_by)
     REFERENCES wells_user(id)
-
-  
 );

@@ -13,5 +13,4 @@ CREATE TABLE audit_log
     after JSONB,
     description TEXT NOT NULL,
     date_created TIMESTAMPTZ NOT NULL DEFAULT now()
-
 );
