@@ -1,10 +1,7 @@
-
 CREATE TYPE comms_log_step AS ENUM('Initial', 'Follow-Up', 'Plaque');
 CREATE TYPE comms_log_status AS ENUM('Sent', 'Completed');
 
-
-
-CREATE TABLE comms_log 
+CREATE TABLE comms_log
 (
     id BIGSERIAL NOT NULL PRIMARY KEY,
     donor BIGINT NOT NULL,
