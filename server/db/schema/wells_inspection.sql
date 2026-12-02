@@ -3,7 +3,7 @@ CREATE TYPE enum_functionality AS ENUM('Functional (In Use)', 'Functional (Not I
 
 CREATE TABLE wells_inspection (
     id BIGSERIAL PRIMARY KEY,
-    well_id BIGINT NOT NULL REFERENCES wells_tracker(id), 
+    well_id BIGINT NOT NULL REFERENCES wells_tracker(id),
     step_key VARCHAR(70) NOT NULL,
     step_order INT NOT NULL,
     condition enum_condition NOT NULL,
@@ -20,6 +20,6 @@ CREATE TABLE wells_inspection (
     water_members TEXT NOT NULL,
     other_comments TEXT,
     user_comments TEXT,
-    date_created TIMESTAMP NOT NULL,
-    created_by TEXT NOT NULL REFERENCES wells_user(id) 
+    date_created TIMESTAMPTZ NOT NULL,
+    created_by BIGINT NOT NULL REFERENCES wells_user(id)
 );

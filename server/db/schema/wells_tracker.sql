@@ -6,7 +6,7 @@ CREATE TABLE wells_tracker (
     name VARCHAR(70) NOT NULL,
     year INT NOT NULL,
     year_seq INT NOT NULL,
-    date_created TIMESTAMP NOT NULL,
+    date_created TIMESTAMPTZ NOT NULL,
     village VARCHAR(70) NOT NULL,
     parish VARCHAR(70) NOT NULL,
     subcounty VARCHAR(70) NOT NULL,
