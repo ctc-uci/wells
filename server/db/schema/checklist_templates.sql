@@ -1,5 +1,3 @@
-DROP TABLE IF EXISTS checklist_templates CASCADE;
-
 CREATE TABLE checklist_templates (
     id BIGSERIAL PRIMARY KEY,
     program_type enum_type NOT NULL,

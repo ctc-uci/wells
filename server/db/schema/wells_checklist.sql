@@ -1,6 +1,3 @@
-DROP TABLE IF EXISTS wells_checklist CASCADE;
-DROP TYPE IF EXISTS checklist_status;
-
 CREATE TYPE checklist_status AS ENUM ('Pending', 'Completed', 'Skipped');
 
 CREATE TABLE wells_checklist (
@@ -10,10 +7,10 @@ CREATE TABLE wells_checklist (
   UNIQUE (well_id, template_id),
   step_order INT NOT NULL,
   status checklist_status NOT NULL,
-  completed_at TIMESTAMP,
+  completed_at TIMESTAMPTZ,
   completed_by BIGINT,
   note TEXT,
-  date_created TIMESTAMP NOT NULL,
+  date_created TIMESTAMPTZ NOT NULL,
   CHECK (status <> 'Completed' OR (completed_at IS NOT NULL AND completed_by IS NOT NULL)),
 
   FOREIGN KEY (well_id)
