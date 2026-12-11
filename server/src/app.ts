@@ -1,4 +1,5 @@
 import { verifyToken } from "@/middleware";
+import { donorsRouter } from "@/routes/donors";
 import { sampleRouter } from "@/routes/sample"; // TODO: delete sample router
 import { usersRouter } from "@/routes/users";
 import cookieParser from "cookie-parser";
@@ -31,6 +32,7 @@ if (process.env.NODE_ENV === "production") {
 }
 
 app.use("/", sampleRouter); // TODO: delete sample endpoint
+app.use("/donors", donorsRouter)
 app.use("/users", usersRouter);
 
 // Listening is moved to server.ts to enable importing app in tests
