@@ -23,7 +23,7 @@ donorsRouter.get("/:id", async ( req, res) => {
   try {
     const { id } = req.params;
 
-    const donor = await db.query("SELECT * FROM users WHERE id = $1", [
+    const donor = await db.query("SELECT * FROM donors WHERE id = $1", [
       id,
     ]);
 
