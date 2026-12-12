@@ -1,6 +1,8 @@
 import { verifyToken } from "@/middleware";
 import { sampleRouter } from "@/routes/sample"; // TODO: delete sample router
 import { usersRouter } from "@/routes/users";
+import { wellsInspectionRouter } from "../routes/wellsInspection";
+import { wellsTrackerRouter } from "../routes/wellsTracker";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import dotenv from "dotenv";
@@ -32,6 +34,8 @@ if (process.env.NODE_ENV === "production") {
 
 app.use("/", sampleRouter); // TODO: delete sample endpoint
 app.use("/users", usersRouter);
+app.use("/wells-tracker", wellsTrackerRouter);
+app.use("/wells-inspection", wellsInspectionRouter);
 
 // Listening is moved to server.ts to enable importing app in tests
 export default app;
