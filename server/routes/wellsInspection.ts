@@ -54,7 +54,7 @@ wellsInspectionRouter.put('/:id', async (req, res) => {
     const {id} = req.params;
     const {well_id, condition, functionality, flow_of_water, quality_of_water, clear_drainage, fencing, repair_history, inspected_at, inspected_by, rehab_needed, estimated_users, water_members, other_comments, user_comments, date_created, created_by} = req.body;
     const inspection = await db.query(
-      'UPDATE wells_inspection SET well_id = $1, condition = $2, functionality = $3, flow_of_water = $4, quality_of_water = $5, clear_drainage = $6, fencing = $7, repair_history = $8, inspected_at = $9, inspected_by = $10, rehab_needed = $11, estimated_users = $12, water_members = $13, other_comments = $14, user_comments = $15, date_created = $16, created_by = $17, WHERE id = $18 RETURNING *',
+      'UPDATE wells_inspection SET well_id = $1, condition = $2, functionality = $3, flow_of_water = $4, quality_of_water = $5, clear_drainage = $6, fencing = $7, repair_history = $8, inspected_at = $9, inspected_by = $10, rehab_needed = $11, estimated_users = $12, water_members = $13, other_comments = $14, user_comments = $15, date_created = $16, created_by = $17 WHERE id = $18 RETURNING *',
       [well_id, condition, functionality, flow_of_water, quality_of_water, clear_drainage, fencing, repair_history, inspected_at, inspected_by, rehab_needed, estimated_users, water_members, other_comments, user_comments, date_created, created_by, id]
     )
     res.status(200).json(keysToCamel(inspection));

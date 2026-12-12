@@ -49,13 +49,13 @@ wellsTrackerRouter.post("/", async (req, res) => {
       altitude,
       type,
       status,
-      construction,
+      construction_date,
       drilled_by,
       dwd_no,
       depth,
     } = req.body;
     const well = await db.query(
-      "INSERT INTO wells_tracker (well_number, name, year, year_seq, date_created, village, parish, subcounty, district, gps_coord_n, gps_coord_e, altitude, type, status, construction, drilled_by, dwd_no, depth) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18) RETURNING *",
+      "INSERT INTO wells_tracker (well_number, name, year, year_seq, date_created, village, parish, subcounty, district, gps_coord_n, gps_coord_e, altitude, type, status, construction_date, drilled_by, dwd_no, depth) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18) RETURNING *",
       [
         well_number,
         name,
@@ -71,7 +71,7 @@ wellsTrackerRouter.post("/", async (req, res) => {
         altitude,
         type,
         status,
-        construction,
+        construction_date,
         drilled_by,
         dwd_no,
         depth,
@@ -102,13 +102,13 @@ wellsTrackerRouter.put("/:id", async (req, res) => {
       altitude,
       type,
       status,
-      construction,
+      construction_date,
       drilled_by,
       dwd_no,
       depth,
     } = req.body;
     const well = await db.query(
-      "UPDATE wells_tracker SET well_number = $1, name = $2, year = $3, year_seq = $4, date_created = $5, village = $6, parish = $7, subcounty = $8, district = $9, gps_coord_n = $10, gps_coord_e = $11, altitude = $12, type = $13, status = $14, construction = $15, drilled_by = $16, dwd_no = $17, depth = $18 WHERE id = $19 RETURNING *",
+      "UPDATE wells_tracker SET well_number = $1, name = $2, year = $3, year_seq = $4, date_created = $5, village = $6, parish = $7, subcounty = $8, district = $9, gps_coord_n = $10, gps_coord_e = $11, altitude = $12, type = $13, status = $14, construction_date = $15, drilled_by = $16, dwd_no = $17, depth = $18 WHERE id = $19 RETURNING *",
       [
         well_number,
         name,
@@ -124,7 +124,7 @@ wellsTrackerRouter.put("/:id", async (req, res) => {
         altitude,
         type,
         status,
-        construction,
+        construction_date,
         drilled_by,
         dwd_no,
         depth,
