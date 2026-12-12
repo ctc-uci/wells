@@ -16,7 +16,7 @@ CREATE TABLE wells_tracker (
     altitude DECIMAL NOT NULL,
     type enum_type NOT NULL,
     status VARCHAR(32) NOT NULL,
-    construction DATE NOT NULL,
+    construction_date DATE NOT NULL,
     drilled_by VARCHAR(70) NOT NULL,
     dwd_no VARCHAR(70) NOT NULL,
     depth INT

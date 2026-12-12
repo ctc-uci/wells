@@ -4,8 +4,6 @@ CREATE TYPE enum_functionality AS ENUM('Functional (In Use)', 'Functional (Not I
 CREATE TABLE wells_inspection (
     id BIGSERIAL PRIMARY KEY,
     well_id BIGINT NOT NULL REFERENCES wells_tracker(id),
-    step_key VARCHAR(70) NOT NULL,
-    step_order INT NOT NULL,
     condition enum_condition NOT NULL,
     functionality enum_functionality NOT NULL,
     flow_of_water enum_condition NOT NULL,
