@@ -131,6 +131,9 @@ wellsTrackerRouter.put("/:id", async (req, res) => {
         id,
       ]
     );
+    if (well.length === 0) {
+      return res.status(404).send("Well not found");
+    }
     res.status(200).json(keysToCamel(well));
   } catch (err) {
     res.status(400).send(err.message);
@@ -140,9 +143,13 @@ wellsTrackerRouter.put("/:id", async (req, res) => {
 wellsTrackerRouter.delete("/:id", async (req, res) => {
   try {
     const { id } = req.params;
-    const well = await db.query("DELETE FROM wells_tracker WHERE id = $1", [
-      id,
-    ]);
+    const well = await db.query(
+      "DELETE FROM wells_tracker WHERE id = $1 RETURNING *",
+      [id]
+    );
+    if (well.length === 0) {
+      return res.status(404).send("Well not found");
+    }
 
     res.status(200).json(keysToCamel(well));
   } catch (err) {
