@@ -1,5 +1,3 @@
-// TODO: delete sample router file
-
 import { keysToCamel } from "@/common/utils";
 import { db } from "@/db/db-pgp";
 import express from "express";
@@ -27,6 +25,10 @@ donorsRouter.get("/:id", async ( req, res) => {
       id,
     ]);
 
+    if (!donor.length) {
+      return res.status(404).send("Donor not found");
+    }
+
     res.status(200).json(keysToCamel(donor));
   } catch (err) {
     res.status(400).send(err.message);
@@ -36,15 +38,15 @@ donorsRouter.get("/:id", async ( req, res) => {
 // Add a donor
 donorsRouter.post("/create", async ( req, res) => {
   try {
-    const { virtuous_id, donor, email, phone, address, date_created, created_by } = req.body;
+    const { virtuous_id, donor_name, email, phone, address, date_created, created_by } = req.body;
 
     const new_donor = await db.query(
       `
-      INSERT INTO donors (virtuous_id, donor, email, phone, address, date_created, created_by)
+      INSERT INTO donors (virtuous_id, donor_name, email, phone, address, date_created, created_by)
       VALUES ($1, $2, $3, $4, $5, $6, $7)
       RETURNING *
       `, 
-      [virtuous_id, donor, email, phone, address, date_created, created_by]);
+      [virtuous_id, donor_name, email, phone, address, date_created, created_by]);
 
     res.status(200).json(keysToCamel(new_donor));
   } catch (err) {
@@ -56,14 +58,14 @@ donorsRouter.post("/create", async ( req, res) => {
 donorsRouter.put("/update/:id", async (req, res) => {
   try {
     const { id } = req.params;
-    const { virtuous_id, donor, email, phone, address, date_created, created_by } = req.body;
+    const { virtuous_id, donor_name, email, phone, address, date_created, created_by } = req.body;
 
     const new_donor = await db.query(
       `
       UPDATE donors 
       SET 
         virtuous_id = COALESCE($2, virtuous_id), 
-        donor = COALESCE($3, donor),
+        donor_name = COALESCE($3, donor_name),
         email = COALESCE($4, email),
         phone = COALESCE($5, phone),
         address = COALESCE($6, address),
@@ -72,7 +74,7 @@ donorsRouter.put("/update/:id", async (req, res) => {
       WHERE id = $1
       RETURNING *
       `,
-      [id, virtuous_id, donor, email, phone, address, date_created, created_by]
+      [id, virtuous_id, donor_name, email, phone, address, date_created, created_by]
     );
 
     res.status(200).json(keysToCamel(new_donor));
@@ -81,7 +83,7 @@ donorsRouter.put("/update/:id", async (req, res) => {
   }
 });
 
-// Delete a user by ID, both in Firebase and NPO DB
+// Delete a donor by ID
 donorsRouter.delete("/:id", async (req, res) => {
   try {
     const { id } = req.params;
