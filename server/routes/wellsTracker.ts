@@ -23,6 +23,9 @@ wellsTrackerRouter.get("/:id", async (req, res) => {
     const well = await db.query(`SELECT * FROM wells_tracker WHERE id = $1`, [
       id,
     ]);
+    if (well.length === 0) {
+      return res.status(404).send("Well not found");
+    }
     res.status(200).json(keysToCamel(well));
   } catch (err) {
     res.status(400).send(err.message);

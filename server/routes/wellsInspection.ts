@@ -23,6 +23,9 @@ wellsInspectionRouter.get("/:id", async (req,res) => {
       const {id} = req.params;
 
       const inspection = await db.query(`SELECT * FROM wells_inspection WHERE id = $1`, [id,]);
+      if (inspection.length === 0) {
+        return res.status(404).send("Inspection not found");
+      }
       res.status(200).json(keysToCamel(inspection));
     }
     
