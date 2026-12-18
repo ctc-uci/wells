@@ -1,5 +1,6 @@
 import { verifyToken } from "@/middleware";
 import { sampleRouter } from "@/routes/sample"; // TODO: delete sample router
+import { checklistTemplatesRouter } from "@/routes/checklistTemplates";
 import { usersRouter } from "@/routes/users";
 import { wellsChecklistRouter } from "@/routes/wellsChecklist";
 import cookieParser from "cookie-parser";
@@ -33,7 +34,10 @@ if (process.env.NODE_ENV === "production") {
 
 app.use("/", sampleRouter); // TODO: delete sample endpoint
 app.use("/users", usersRouter);
+app.use("/checklist-templates", checklistTemplatesRouter);
+app.use("/checklistTemplates", checklistTemplatesRouter);
 app.use("/wells-checklist", wellsChecklistRouter);
+app.use("/wellsChecklist", wellsChecklistRouter);
 
 // Listening is moved to server.ts to enable importing app in tests
 export default app;
