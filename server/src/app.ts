@@ -1,9 +1,9 @@
 import { verifyToken } from "@/middleware";
 import { sampleRouter } from "@/routes/sample"; // TODO: delete sample router
 import { usersRouter } from "@/routes/users";
-import { virtuousDeliveriesRouter } from "@/routes/virtuousDeliveries";
-import { commLogsRouter } from "@/routes/commLogs";
-import { auditLogRouter } from "@/routes/auditLog"; 
+import { virtuousDeliveriesRouter } from "@/routes/virtuous_deliveries";
+import { commLogsRouter } from "@/routes/comms_log";
+import { auditLogsRouter } from "@/routes/audit_log"; 
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import dotenv from "dotenv";
@@ -37,7 +37,7 @@ app.use("/", sampleRouter); // TODO: delete sample endpoint
 app.use("/users", usersRouter);
 app.use("/virtuous_deliveries", virtuousDeliveriesRouter);
 app.use("/comms", commLogsRouter);
-app.use("/audit_log", auditLogRouter);
+app.use("/audit_log", auditLogsRouter);
 
 // Listening is moved to server.ts to enable importing app in tests
 export default app;
