@@ -12,7 +12,8 @@ giftsRouter.get("/", async (req, res) => {
 
     res.status(200).json(keysToCamel(gifts));
   } catch (err) {
-    res.status(400).send(err.message);
+    console.error(err);
+    res.status(500).send("Internal server error");
   }
 });
 
@@ -31,26 +32,28 @@ giftsRouter.get("/:id", async ( req, res) => {
 
     res.status(200).json(keysToCamel(gift));
   } catch (err) {
-    res.status(400).send(err.message);
+    console.error(err);
+    res.status(500).send("Internal server error");
   }
 });
 
 // Add a gift
 giftsRouter.post("/create", async ( req, res) => {
   try {
-    const { virtuous_id, donor_id, well_id, designation, amount, date_received, date_created } = req.body;
+    const { virtuousId, donorId, wellId, designation, amount, dateReceived, dateCreated } = req.body;
 
     const new_gift = await db.query(
       `
       INSERT INTO gifts (virtuous_id, donor_id, well_id, designation, amount, date_received, date_created)
       VALUES ($1, $2, $3, $4, $5, $6, $7)
       RETURNING *
-      `, 
-      [virtuous_id, donor_id, well_id, designation, amount, date_received, date_created]);
+      `,
+      [virtuousId, donorId, wellId, designation, amount, dateReceived, dateCreated]);
 
     res.status(200).json(keysToCamel(new_gift));
   } catch (err) {
-    res.status(400).send(err.message);
+    console.error(err);
+    res.status(500).send("Internal server error");
   }
 });
 
@@ -58,13 +61,13 @@ giftsRouter.post("/create", async ( req, res) => {
 giftsRouter.put("/update/:id", async (req, res) => {
   try {
     const { id } = req.params;
-    const { virtuous_id, donor_id, well_id, designation, amount, date_received, date_created } = req.body;
+    const { virtuousId, donorId, wellId, designation, amount, dateReceived, dateCreated } = req.body;
 
     const new_gift = await db.query(
       `
-      UPDATE gifts 
-      SET 
-        virtuous_id = COALESCE($2, virtuous_id), 
+      UPDATE gifts
+      SET
+        virtuous_id = COALESCE($2, virtuous_id),
         donor_id = COALESCE($3, donor_id),
         well_id = COALESCE($4, well_id),
         designation = COALESCE($5, designation),
@@ -74,7 +77,7 @@ giftsRouter.put("/update/:id", async (req, res) => {
       WHERE id = $1
       RETURNING *
       `,
-      [id, virtuous_id, donor_id, well_id, designation, amount, date_received, date_created]
+      [id, virtuousId, donorId, wellId, designation, amount, dateReceived, dateCreated]
     );
 
     if (!new_gift.length) {
@@ -83,7 +86,8 @@ giftsRouter.put("/update/:id", async (req, res) => {
 
     res.status(200).json(keysToCamel(new_gift));
   } catch (err) {
-    res.status(400).send(err.message);
+    console.error(err);
+    res.status(500).send("Internal server error");
   }
 });
 
@@ -102,7 +106,8 @@ giftsRouter.delete("/:id", async (req, res) => {
 
     res.status(200).json(keysToCamel(gift));
   } catch (err) {
-    res.status(400).send(err.message);
+    console.error(err);
+    res.status(500).send("Internal server error");
   }
 });
 
