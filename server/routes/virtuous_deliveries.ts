@@ -23,7 +23,7 @@ virtuousDeliveriesRouter.post("/", async (req, res) => {
             typeof body.virtuousId !== "string" ||
             !body.virtuousId.trim() ||
             body.virtuousId.length > 70 ||
-            body.payload == null
+            body.payload === null
         ) {
             res.status(400).json({
                 error: "Invalid or missing required fields"
@@ -106,14 +106,14 @@ virtuousDeliveriesRouter.put("/:id", async (req, res) => {
             typeof body.virtuousId !== "string" ||
             !body.virtuousId.trim() ||
             body.virtuousId.length > 70 ||
-            body.payload == null ||
+            body.payload === null ||
             !["Pending", "Delivered", "Failed"].includes(body.status) ||
             !Number.isInteger(body.attempts) ||
             body.attempts < 0 ||
             body.attempts > 2147483647 ||
-            (body.lastError != null &&
+            (body.lastError !== null &&
                 typeof body.lastError !== "string") ||
-            (body.deliveredAt != null &&
+            (body.deliveredAt !== null &&
                 (typeof body.deliveredAt !== "string" ||
                     isNaN(Date.parse(body.deliveredAt))))
         ) {
