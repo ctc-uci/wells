@@ -36,8 +36,8 @@ if (process.env.NODE_ENV === "production") {
 app.use("/", sampleRouter); // TODO: delete sample endpoint
 app.use("/users", usersRouter);
 app.use("/virtuous_deliveries", virtuousDeliveriesRouter);
-app.use("/comms", commLogsRouter);
-app.use("/audit_log", auditLogsRouter);
+app.use("/comm_logs", commLogsRouter);
+app.use("/audit_logs", auditLogsRouter);
 
 // Listening is moved to server.ts to enable importing app in tests
 export default app;

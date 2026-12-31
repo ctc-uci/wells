@@ -65,10 +65,10 @@ commLogsRouter.put("/:id", async (req, res) => {
     try {
         const commLog = await db.query(`
             UPDATE comms_log
-            SET donor = COALESCE($1, donor)
-                well_id = COALESCE($2, well_id)
-                step = COALESCE($3, step)
-                status = COALESCE($4, status)
+            SET donor = COALESCE($1, donor),
+                well_id = COALESCE($2, well_id),
+                step = COALESCE($3, step),
+                status = COALESCE($4, status),
                 description = COALESCE($5, description)
             WHERE id = $6
             RETURNING *`, 
